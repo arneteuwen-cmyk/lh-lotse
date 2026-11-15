@@ -285,8 +285,12 @@
     '.kopf-leiste{border-bottom:0;padding:16px 14px 12px 20px;gap:14px}.kopf-leiste .mini{width:60px;height:30px;margin:0}',
     '.kopf-leiste .name{color:#fff;font-weight:600;font-size:18px;line-height:1.15}.kopf-leiste .ki{color:#a1a1a6}',
     '.kopf-leiste .zu{color:#f5f5f7}.kopf-leiste .zu:hover,.kopf-leiste .zu:focus-visible{background:rgba(255,255,255,.12)}',
-    '.rotlinie{flex:none;height:3px;margin:0 20px;border-radius:2px;background:' + EINST.rot + ';box-shadow:0 0 14px 1px ' + EINST.rot + ';transition:box-shadow .5s,filter .5s}',
-    '.fenster.hoert .rotlinie{box-shadow:0 0 26px 5px ' + EINST.rot + ';filter:brightness(1.25)}',
+    '.rotlinie{flex:none;height:3px;margin:0 20px;border-radius:2px;background:' + EINST.rot + ';box-shadow:0 0 14px 1px ' + EINST.rot + ';transition:box-shadow 1.1s ease,filter 1.1s ease}',
+    // Rote Linie (Arne 15.11.2026): atmet, waehrend er nachdenkt; leuchtet deutlich heller, waehrend er spricht; klingt danach langsam ab.
+    '.fenster.hoert .rotlinie{box-shadow:0 0 22px 4px ' + EINST.rot + ';filter:brightness(1.2)}',
+    '@media (prefers-reduced-motion:no-preference){.fenster.hoert .rotlinie{animation:atmen 1.5s ease-in-out infinite}}',
+    '@keyframes atmen{0%,100%{box-shadow:0 0 10px 1px ' + EINST.rot + ';filter:brightness(1)}50%{box-shadow:0 0 26px 5px ' + EINST.rot + ';filter:brightness(1.3)}}',
+    '.fenster.spricht .rotlinie{animation:none;box-shadow:0 0 42px 10px ' + EINST.rot + ',0 0 14px 3px rgba(255,255,255,.35);filter:brightness(1.7);transition:box-shadow .18s ease,filter .18s ease}',
     '.marke-zeile{flex:none;display:flex;align-items:center;gap:10px;padding:10px 20px 0;font-size:12.5px;color:#a1a1a6}.marke-zeile[hidden]{display:none}.marke-zeile svg{width:136px;height:20px}',
     '.leiste2{border-bottom:1px solid rgba(255,255,255,.1);padding:6px 20px}.leiste2 button{color:#cfcfd4}',
     '.verlauf{padding:14px 18px;scrollbar-color:rgba(255,255,255,.25) transparent}',
@@ -553,7 +557,11 @@
     }).filter(Boolean).join(' · ');
     el.appendChild(q);
   }
+  // Er spricht: die rote Linie leuchtet hell, mindestens 1,8 s, dann klingt sie ab.
+  var sprichtUhr = null;
+  function spricht(ms) { var fe = root.querySelector('.fenster'); if (!fe) return; fe.classList.add('spricht'); clearTimeout(sprichtUhr); sprichtUhr = setTimeout(function () { fe.classList.remove('spricht'); }, ms); }
   function zeigeFliessend(text, quellen) {
+    spricht(1800);
     zustand.angezeigt.push(['lotse', text, quellen || []]); sichern();
     var el = document.createElement('div'); el.className = 'msg lotse';
     var vor = document.createElement('span'); vor.className = 'nur-vorleser'; vor.textContent = text;
@@ -563,6 +571,7 @@
     var woerter = text.split(/(\s+)/), i = 0;
     if (!BEWEGUNG || woerter.length < 4) { sicht.textContent = text; quellenZeigen(el, quellen); v.scrollTop = v.scrollHeight; return el; }
     var proSchritt = Math.max(1, Math.ceil(woerter.length / 40));
+    spricht(Math.ceil(woerter.length / (proSchritt * 2)) * 20 + 1500);
     (function weiter() {
       i = Math.min(woerter.length, i + proSchritt * 2);
       sicht.textContent = woerter.slice(0, i).join('');
