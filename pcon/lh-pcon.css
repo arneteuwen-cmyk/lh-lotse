@@ -141,3 +141,9 @@ body .MuiPaper-root div#egr_send_request:hover h3 {
 #egr_send_request .egr_footer_icon {
 	display: none !important;
 }
+
+/* Neue Artikelseite „B · Rund“ (15.11.2026): Flächen des Konfigurators durchsichtig. Mit sb=transparent im Link
+   steht der Konfigurator dadurch auf der grauen, runden Bühne der Seite; auf weißen Seiten bleibt er weiß. */
+html, body, #root, [class*="CustomMainContainer-scene"], [class*="ArticleDrawerContent-root"], [class*="ArticleFooter-root"] {
+	background: transparent !important;
+}
