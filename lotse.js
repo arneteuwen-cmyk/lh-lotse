@@ -142,7 +142,9 @@
     function ende(svg, adr) { if (erledigt) return; erledigt = true; setTimeout(function () { fertig(svg, adr || ''); }, Math.max(0, 700 - (Date.now() - start))); }
     setTimeout(function () { ende(''); }, 1800);
     try {
-      var basis = skript && skript.src ? skript.src.replace(/[^\/]*$/, '') : 'https://arneteuwen-cmyk.github.io/lh-lotse/';
+      // Liefert die Website eine eigene, verkleinerte Kopie von lotse.js aus (WP Rocket, /wp-content/cache/min/…), liegt daneben keine logos.json: dann die Liste von GitHub Pages holen.
+      var zuhause = 'https://arneteuwen-cmyk.github.io/lh-lotse/';
+      var basis = skript && skript.src && skript.src.indexOf('/wp-content/cache/') < 0 ? skript.src.replace(/[^\/]*$/, '') : zuhause;
       fetch(basis + 'logos.json').then(function (r) { return r.json(); }).then(function (liste) {
         var e = liste[slug]; if (!e) return ende('');
         var k = fig.querySelector('.koerper').getBoundingClientRect().height / 119;   // Pixel je Zeichen-Einheit
